@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RawEventEnvelope",
+  "description": "Top-level raw event format from the assessment metadata.",
+  "type": "object",
+  "required": ["event", "on", "at", "data", "organization_id"],
+  "properties": {
+    "event": {
+      "type": "string",
+      "description": "Event type (depends on entity in 'on')."
+    },
+    "on": {
+      "type": "string",
+      "enum": ["vehicle", "operating_period"],
+      "description": "Entity that received the event."
+    },
+    "at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Event emission time (ISO8601 UTC)."
+    },
+    "organization_id": {
+      "type": "string",
+      "description": "Organization identifier."
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VehicleEventData",
+  "description": "Vehicle payload format inside raw events when on='vehicle'.",
+  "type": "object",
+  "required": ["id", "location"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Vehicle identifier."
+    },
+    "location": {
+      "type": "object",
+      "required": ["lat", "lng", "at"],
+      "properties": {
+        "lat": {
+          "type": ["number", "null"],
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lng": {
+          "type": ["number", "null"],
+          "minimum": -180,
+          "maximum": 180
+        },
+        "at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

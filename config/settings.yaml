@@ -1,0 +1,18 @@
+# Central configuration for the whole pipeline.
+# Keeping values here avoids hardcoding paths in Python files.
+source:
+  bucket: de-tech-assessment-2022
+  prefix: data/
+
+storage:
+  data_lake_root: data_lake
+  raw_zone: raw
+  curated_zone: curated
+
+pipeline:
+  state_file: orchestration/state/last_processed_hour.json
+  timezone: UTC
+  lookback_hours_if_no_state: 1
+
+warehouse:
+  sqlite_path: warehouse/analytics.db

@@ -1,0 +1,9 @@
+# It documents expected execution order and hourly cadence.
+name: hourly_vehicle_pipeline
+schedule: "0 * * * *"
+
+steps:
+  - python src/ingest/fetch_hourly.py
+  - python src/transform/extract_events.py
+  - python src/transform/build_fact_trip_distance.py
+  - python src/warehouse/load_dw.py

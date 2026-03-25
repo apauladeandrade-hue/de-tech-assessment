@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OperatingPeriodEventData",
+  "description": "Operating period payload format inside raw events when on='operating_period'.",
+  "type": "object",
+  "required": ["id", "start", "finish"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Operating period identifier."
+    },
+    "start": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Operating period start (UTC ISO8601)."
+    },
+    "finish": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Operating period finish (UTC ISO8601)."
+    }
+  },
+  "additionalProperties": true
+}
